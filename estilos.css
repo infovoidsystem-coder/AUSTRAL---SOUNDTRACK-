@@ -61,3 +61,7 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.04em;margin:0}
 }
 @media(max-width:420px){.filters label{width:100%}.filters :is(input,select){width:100%}.track{gap:7px;grid-template-columns:26px minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.install{margin-inline-start:6px;padding:11px 15px;border:1px solid #70859e;border-radius:7px;color:var(--text);background:#152131;font-weight:700}
+.install:hover{background:#22334a}
+.install-help{color:#e2edf9;max-width:32ch;margin:10px 0 0}
+@media(max-width:420px){.install{margin:8px 0 0}}

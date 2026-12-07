@@ -146,7 +146,7 @@ byId('episode').addEventListener('change', renderList);
 byId('search').addEventListener('input', renderList);
 byId('start').addEventListener('click', () => {
   queue = tracks.map((_, index) => index);
-  load(tracks.findIndex((track) => track.kind === 'Pista de la serie'), true);
+  load(0, true);
 });
 byId('prev').addEventListener('click', () => {
   if (audio.currentTime > 3) audio.currentTime = 0;

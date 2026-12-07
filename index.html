@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1019">
-<title>Austral — Banda sonora</title>
+<title>Austral — Soundtrack de la primera temporada</title>
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="stylesheet" href="estilos.css">
 <script defer src="catalogo.js"></script>
 <script defer src="reproductor.js"></script>
+<script defer src="instalar.js"></script>
 </head>
 <body>
 <header class="top"><div class="shell"><a class="brand" href="#inicio"><span aria-hidden="true">◈</span> AUSTRAL</a><a href="#catalogo">Lista de pistas ↘</a></div></header>
@@ -16,8 +20,10 @@
     <div class="intro">
       <p class="eyebrow">EL UNIVERSO DE CUE</p>
       <h1 id="titulo">Austral</h1>
-      <p class="subtitle">Banda sonora de la serie</p>
+      <p class="subtitle">Soundtrack de la primera temporada</p>
       <button class="primary" id="start" type="button">▶ Escuchar soundtrack</button>
+      <button class="install" id="install" type="button" hidden>Instalar app</button>
+      <p class="install-help" id="install-help" role="status" hidden></p>
     </div>
   </section>
 

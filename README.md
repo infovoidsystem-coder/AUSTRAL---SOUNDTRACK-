@@ -1,13 +1,15 @@
-# Austral — Banda sonora
+# Austral — Soundtrack de la primera temporada
 
-Abrí `index.html` en el navegador. El reproductor y todos sus MP3 funcionan sin instalar dependencias. Para moverlo a otra computadora, copiá la carpeta completa.
+[Escuchá el soundtrack en GitHub Pages](https://infovoidsystem-coder.github.io/AUSTRAL---SOUNDTRACK-/).
+
+## Instalar en el celular
+
+En Android, abrí el enlace en Chrome y elegí **Instalar app**. En iPhone, abrilo en Safari y elegí **Compartir → Agregar a pantalla de inicio**. La reproducción desde el sitio requiere conexión.
 
 ## Catálogo
 
-- **17 grabaciones** encontradas en las pistas de audio audibles de los proyectos de CapCut de los episodios 1 a 6. Cuatro provienen de la biblioteca de CapCut y están identificadas en el reproductor. Para el episodio 6 se usó el proyecto de edición disponible.
-- **3 extras** del material de producción. «Pulso de Libertad» se tomó de la exportación de audio del videoclip. «Blues Underground» y la otra versión de «Blues Techno Fusion» aparecen como material adicional porque su uso en un episodio no figura en las pistas de audio revisadas.
-- Se conservaron como pistas independientes las versiones distintas con el mismo título. La lista excluye diálogos, efectos y mezclas completas de episodios.
+El reproductor contiene 14 canciones con un solo audio por título. Las referencias de los temas repetidos se combinan para que sigan apareciendo en cada filtro de episodio correspondiente. El catálogo también incluye el tema del videoclip y el material adicional identificado.
 
-`catalogo.js` contiene el título, ruta, duración, forma de onda y referencias a episodios (número y segundos desde el comienzo del proyecto). El catálogo registra las pistas musicales identificables por separado en los proyectos. Puede haber música incorporada al audio de clips de video.
+`catalogo.js` contiene los títulos, la duración, la forma de onda y los usos de cada tema (episodio y segundos desde el comienzo del proyecto de CapCut). Cuando se combinaron distintas versiones de un tema, el audio que se escucha corresponde a la primera versión que aparece en los proyectos.
 
-El repositorio se preparó para uso local. Antes de publicar las pistas de biblioteca como archivos descargables o reproducibles por separado, verificá sus permisos de distribución.
+Para usar el reproductor localmente, abrí `index.html` en el navegador. Si lo copiás a otra computadora, conservá la carpeta completa.
