@@ -141,6 +141,20 @@ function step(direction) {
   load(queue[(position + direction + queue.length) % queue.length], true);
 }
 
+function showSeason(isFirst) {
+  if (!isFirst) audio.pause();
+  byId('season-one').setAttribute('aria-pressed', String(isFirst));
+  byId('season-two').setAttribute('aria-pressed', String(!isFirst));
+  byId('season-subtitle').textContent = isFirst ? 'Soundtrack · Temporada 1' : 'Soundtrack · Temporada 2';
+  byId('tracks-panel').hidden = !isFirst;
+  byId('upcoming-panel').hidden = isFirst;
+  byId('start').hidden = !isFirst;
+  byId('featured').hidden = !isFirst;
+  byId('player').hidden = !isFirst;
+}
+
+byId('season-one').addEventListener('click', () => showSeason(true));
+byId('season-two').addEventListener('click', () => showSeason(false));
 addOption('', 'Todos los episodios');
 episodes.forEach((title, i) => addOption(String(i + 1), (i + 1) + ' · ' + title));
 addOption('extra', 'Videoclip y material adicional');
