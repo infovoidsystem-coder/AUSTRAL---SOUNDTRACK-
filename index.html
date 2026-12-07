@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1019">
+<title>Austral — Banda sonora</title>
+<link rel="stylesheet" href="estilos.css">
+<script defer src="catalogo.js"></script>
+<script defer src="reproductor.js"></script>
+</head>
+<body>
+<header class="top"><div class="shell"><a class="brand" href="#inicio"><span aria-hidden="true">◈</span> AUSTRAL</a><a href="#catalogo">Lista de pistas ↘</a></div></header>
+<main class="shell" id="inicio">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="intro">
+      <p class="eyebrow">EL UNIVERSO DE CUE</p>
+      <h1 id="titulo">Austral</h1>
+      <p class="subtitle">Banda sonora de la serie</p>
+      <button class="primary" id="start" type="button">▶ Escuchar soundtrack</button>
+    </div>
+  </section>
+
+  <section class="collection" id="catalogo" aria-labelledby="pistas">
+    <div class="heading">
+      <div><h2 id="pistas">Lista de pistas</h2><p id="count"></p></div>
+      <div class="filters">
+        <label><span class="sr">Buscar pista</span><input type="search" id="search" placeholder="Buscar pista"></label>
+        <label><span class="sr">Filtrar por episodio</span><select id="episode"></select></label>
+      </div>
+    </div>
+    <ol id="list" aria-label="Pistas del soundtrack"></ol>
+    <p id="empty" hidden>No hay pistas que coincidan con la búsqueda.</p>
+  </section>
+</main>
+<section class="player" aria-label="Reproductor">
+  <div class="player-inner shell">
+    <div class="now">
+      <img src="cue.jpg" alt="">
+      <div><strong id="current-title" aria-live="polite"></strong><span id="current-context"></span></div>
+    </div>
+    <div class="controls">
+      <button id="prev" type="button" aria-label="Pista anterior">|◀</button>
+      <button id="play" class="round" type="button" aria-label="Reproducir">▶</button>
+      <button id="next" type="button" aria-label="Pista siguiente">▶|</button>
+    </div>
+    <div class="scrub">
+      <span id="elapsed">0:00</span>
+      <div class="timeline">
+        <canvas id="wave" width="720" height="44" aria-hidden="true"></canvas>
+        <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Posición de reproducción">
+      </div>
+      <span id="total">0:00</span>
+    </div>
+    <label class="volume"><span aria-hidden="true">◖))</span><input type="range" min="0" max="1" step=".01" value=".8" id="volume" aria-label="Volumen"></label>
+  </div>
+  <p id="error" role="status" hidden></p>
+  <audio id="audio" preload="metadata"></audio>
+</section>
+</body>
+</html>
