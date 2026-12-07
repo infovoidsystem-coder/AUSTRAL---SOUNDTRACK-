@@ -75,6 +75,8 @@ function renderList() {
 
 function refreshControls() {
   const playing = !audio.paused && !audio.ended;
+  const label = playing ? 'Sonando' : audio.ended ? 'Finalizada' : audio.currentTime > 0 ? 'En pausa' : current === 0 ? 'Tema destacado' : 'Pista seleccionada';
+  byId('featured').textContent = label + ' · ' + tracks[current].title;
   play.textContent = playing ? '❚❚' : '▶';
   play.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
   for (const button of list.querySelectorAll('.track')) {

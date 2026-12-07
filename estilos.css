@@ -65,3 +65,4 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.04em;margin:0}
 .install:hover{background:#22334a}
 .install-help{color:#e2edf9;max-width:32ch;margin:10px 0 0}
 @media(max-width:420px){.install{margin:8px 0 0}}
+.featured{margin:12px 0 0;color:#e2edf9;font-size:.88rem;font-weight:650}
