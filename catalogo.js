@@ -131,7 +131,8 @@ const tracks = [
     ]
   },
   {
-    "title": "Stay On My Mind (edición 2)",
+    "title": "Stay On My Mind",
+    "artist": "Larkspur",
     "version": "",
     "kind": "Biblioteca de CapCut",
     "file": "audio/04.m4a",

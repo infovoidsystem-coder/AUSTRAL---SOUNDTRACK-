@@ -22,7 +22,7 @@ function normalize(value) {
 function context(track) {
   const numbers = [...new Set(track.uses.map(([episode]) => episode))];
   const label = numbers.length ? (numbers.length === 1 ? 'Episodio ' : 'Episodios ') + numbers.join(' y ') : track.kind;
-  return [label, numbers.length && track.kind === 'Biblioteca de CapCut' ? track.kind : '', track.version].filter(Boolean).join(' · ');
+  return [track.artist, label, numbers.length && track.kind === 'Biblioteca de CapCut' ? track.kind : '', track.version].filter(Boolean).join(' · ');
 }
 
 function addOption(value, label) {
