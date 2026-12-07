@@ -123,6 +123,8 @@ function load(index, autoPlay = false) {
   current = index;
   byId('error').hidden = true;
   audio.src = tracks[index].file;
+  const cover = byId('current-art');
+  cover.src = tracks[index].title === 'Pulso de Libertad' ? 'pulso-miniatura.jpg' : 'cue.jpg';
   byId('current-title').textContent = tracks[index].title;
   byId('current-context').textContent = context(tracks[index]);
   updateProgress();

@@ -13,7 +13,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .brand{letter-spacing:.22em;font-weight:800}
 .brand span{color:var(--accent);font-size:1.25rem}
 .hero{margin-top:30px;min-height:390px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#101a28}
-.hero-art{grid-column:2;grid-row:1;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
+.hero-art{grid-column:2;grid-row:1;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center}
 .intro{grid-row:1;grid-column:1;padding:clamp(24px,4vw,52px)}
 .eyebrow{color:var(--accent);letter-spacing:.21em;font-size:.74rem;font-weight:800;margin:0}
 h1{font-size:clamp(4rem,9vw,7.5rem);line-height:.95;letter-spacing:-.085em;margin:.08em 0 .13em;font-weight:820}
@@ -38,7 +38,7 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.04em;margin:0}
 .player{position:fixed;z-index:1;inset:auto 0 0;background:#101826f7;border-top:1px solid var(--line);box-shadow:0 -8px 35px #070b1688}
 .player-inner{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(120px,2fr) auto;align-items:center;gap:18px;padding-block:13px}
 .now,.controls,.scrub,.volume{display:flex;align-items:center;gap:9px;min-width:0}
-.now img{width:46px;height:46px;object-fit:cover;border-radius:5px}
+.now img{width:58px;height:46px;object-fit:contain;object-position:center;background:#0b1019;border-radius:5px}
 .now div{min-width:0}
 .now strong,.now span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .controls button{height:38px;width:38px;border-radius:50%;padding:0}
