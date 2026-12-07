@@ -128,7 +128,8 @@ const tracks = [
       0.74,
       0.68,
       0.15
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Stay On My Mind",
@@ -413,7 +414,8 @@ const tracks = [
       0.84,
       0.36,
       0.05
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "The Time",
@@ -557,7 +559,8 @@ const tracks = [
       0.66,
       0.5,
       0.05
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Blues Techno Fusion",
@@ -697,7 +700,8 @@ const tracks = [
       0.89,
       0.8,
       0.36
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Sign",
@@ -841,7 +845,8 @@ const tracks = [
       0.28,
       0.18,
       0.07
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Ciudad sin memoria",
@@ -981,7 +986,8 @@ const tracks = [
       0.62,
       0.52,
       0.27
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Arde el Fuego",
@@ -1121,7 +1127,8 @@ const tracks = [
       1.0,
       0.76,
       0.33
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Shadow Protocol",
@@ -1257,7 +1264,8 @@ const tracks = [
       0.94,
       0.93,
       0.62
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Mechanical Metamorphosis",
@@ -1397,7 +1405,8 @@ const tracks = [
       0.45,
       0.24,
       0.05
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Follow the Shadows",
@@ -1537,7 +1546,8 @@ const tracks = [
       0.94,
       0.92,
       0.12
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Follow the Signal",
@@ -1673,7 +1683,8 @@ const tracks = [
       0.75,
       0.47,
       0.08
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Fate's Algorithm",
@@ -1809,7 +1820,8 @@ const tracks = [
       0.3,
       0.87,
       0.65
-    ]
+    ],
+    "artist": "Void System Studios"
   },
   {
     "title": "Blues Underground",
@@ -1940,6 +1952,7 @@ const tracks = [
       0.81,
       0.44,
       0.24
-    ]
+    ],
+    "artist": "Void System Studios"
   }
 ];
