@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1019">
-<title>Austral — Soundtrack de la primera temporada</title>
+<title>Austral — Soundtrack de la serie</title>
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png" type="image/png">
-<link rel="stylesheet" href="estilos.css?v=4">
+<link rel="stylesheet" href="estilos.css?v=5">
 <script defer src="catalogo.js?v=2"></script>
-<script defer src="reproductor.js?v=4"></script>
+<script defer src="reproductor.js?v=5"></script>
 <script defer src="instalar.js"></script>
 </head>
 <body>
@@ -32,14 +32,14 @@
   <section class="collection" id="catalogo" aria-label="Soundtracks por temporada">
     <div class="seasons" role="group" aria-label="Elegir temporada">
       <button type="button" id="season-one" aria-pressed="true" aria-controls="tracks-panel">Temporada 1</button>
-      <button type="button" id="season-two" aria-pressed="false" aria-controls="upcoming-panel">Temporada 2</button>
+      <button type="button" id="season-two" aria-pressed="false" aria-controls="tracks-panel upcoming-panel">Temporada 2</button>
     </div>
     <section id="tracks-panel" aria-labelledby="pistas">
       <div class="heading">
         <div><h2 id="pistas">Lista de pistas</h2><p id="count"></p></div>
         <div class="filters">
           <label><span class="sr">Buscar pista</span><input type="search" id="search" placeholder="Buscar pista"></label>
-          <label><span class="sr">Filtrar por episodio</span><select id="episode"></select></label>
+          <label id="episode-filter"><span class="sr">Filtrar por episodio</span><select id="episode"></select></label>
         </div>
       </div>
       <ol id="list" aria-label="Pistas del soundtrack"></ol>

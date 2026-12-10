@@ -75,3 +75,8 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.04em;margin:0}
 .seasons button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#071319}
 .upcoming{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .upcoming p{color:var(--muted);margin:4px 0 0}
+
+#list li{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:stretch;border-bottom:1px solid var(--line)}
+#list .track{border-bottom:0}
+.track-download{display:grid;place-items:center;align-self:center;justify-self:center;width:44px;height:44px;border-radius:6px;color:var(--accent);font-size:1.3rem}
+.track-download:hover{background:var(--panel)}

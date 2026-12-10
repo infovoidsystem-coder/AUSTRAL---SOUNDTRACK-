@@ -5,8 +5,12 @@ const seek = byId('seek');
 const canvas = byId('wave');
 const ctx = canvas.getContext('2d');
 const episodes = ['El comienzo', 'La verdad oculta', 'Las 3 fases', 'El primer elemento', 'El origen de la oscuridad', 'El origen de la tormenta'];
+let season = 1;
+function seasonQueue() {
+  return tracks.flatMap((track, index) => (track.season ?? 1) === season ? [index] : []);
+}
 let current = 0;
-let queue = tracks.map((_, index) => index);
+let queue = seasonQueue();
 let visible = queue;
 const play = byId('play');
 
@@ -35,7 +39,7 @@ function addOption(value, label) {
 function renderList() {
   const query = normalize(byId('search').value);
   const filter = byId('episode').value;
-  visible = tracks.map((_, index) => index).filter((index) => {
+  visible = seasonQueue().filter((index) => {
     const track = tracks[index];
     const matches = !filter || (filter === 'extra' ? !track.uses.length : track.uses.some(([episode]) => episode === Number(filter)));
     return matches && normalize(track.title + ' ' + context(track)).includes(query);
@@ -67,7 +71,14 @@ function renderList() {
       if (index === current) toggle();
       else load(index, true);
     });
-    li.append(button);
+    const download = document.createElement('a');
+    download.className = 'track-download';
+    download.href = track.file;
+    download.download = track.title + track.file.slice(track.file.lastIndexOf('.'));
+    download.textContent = '↓';
+    download.title = 'Descargar ' + track.title;
+    download.setAttribute('aria-label', download.title);
+    li.append(button, download);
     list.append(li);
   }
   refreshControls();
@@ -75,7 +86,7 @@ function renderList() {
 
 function refreshControls() {
   const playing = !audio.paused && !audio.ended;
-  const label = playing ? 'Sonando' : audio.ended ? 'Finalizada' : audio.currentTime > 0 ? 'En pausa' : current === 0 ? 'Tema destacado' : 'Pista seleccionada';
+  const label = playing ? 'Sonando' : audio.ended ? 'Finalizada' : audio.currentTime > 0 ? 'En pausa' : current === seasonQueue()[0] ? 'Tema destacado' : 'Pista seleccionada';
   byId('featured').textContent = label + ' · ' + tracks[current].title;
   play.textContent = playing ? '❚❚' : '▶';
   play.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
@@ -143,28 +154,38 @@ function step(direction) {
   load(queue[(position + direction + queue.length) % queue.length], true);
 }
 
-function showSeason(isFirst) {
-  if (!isFirst) audio.pause();
+function showSeason(nextSeason) {
+  if (season === nextSeason) return;
+  audio.pause();
+  season = nextSeason;
+  queue = seasonQueue();
+  const isFirst = season === 1;
+  const hasTracks = queue.length > 0;
   byId('season-one').setAttribute('aria-pressed', String(isFirst));
   byId('season-two').setAttribute('aria-pressed', String(!isFirst));
-  byId('season-subtitle').textContent = isFirst ? 'Soundtrack · Temporada 1' : 'Soundtrack · Temporada 2';
-  byId('tracks-panel').hidden = !isFirst;
-  byId('upcoming-panel').hidden = isFirst;
-  byId('start').hidden = !isFirst;
-  byId('featured').hidden = !isFirst;
-  byId('player').hidden = !isFirst;
+  byId('season-subtitle').textContent = 'Soundtrack · Temporada ' + season;
+  byId('tracks-panel').hidden = !hasTracks;
+  byId('upcoming-panel').hidden = hasTracks;
+  byId('start').hidden = !hasTracks;
+  byId('featured').hidden = !hasTracks;
+  byId('player').hidden = !hasTracks;
+  byId('episode-filter').hidden = !isFirst;
+  byId('episode').value = '';
+  byId('search').value = '';
+  if (hasTracks) load(queue[0]);
+  renderList();
 }
 
-byId('season-one').addEventListener('click', () => showSeason(true));
-byId('season-two').addEventListener('click', () => showSeason(false));
+byId('season-one').addEventListener('click', () => showSeason(1));
+byId('season-two').addEventListener('click', () => showSeason(2));
 addOption('', 'Todos los episodios');
 episodes.forEach((title, i) => addOption(String(i + 1), (i + 1) + ' · ' + title));
 addOption('extra', 'Videoclip y material adicional');
 byId('episode').addEventListener('change', renderList);
 byId('search').addEventListener('input', renderList);
 byId('start').addEventListener('click', () => {
-  queue = tracks.map((_, index) => index);
-  load(0, true);
+  queue = seasonQueue();
+  if (queue.length) load(queue[0], true);
 });
 byId('prev').addEventListener('click', () => {
   if (audio.currentTime > 3) audio.currentTime = 0;
