@@ -4,7 +4,7 @@ const list = byId('list');
 const seek = byId('seek');
 const canvas = byId('wave');
 const ctx = canvas.getContext('2d');
-const episodes = ['El comienzo', 'La verdad oculta', 'Las 3 fases', 'El primer elemento', 'El origen de la oscuridad', 'Proyecto de edición'];
+const episodes = ['El comienzo', 'La verdad oculta', 'Las 3 fases', 'El primer elemento', 'El origen de la oscuridad', 'El origen de la tormenta'];
 let current = 0;
 let queue = tracks.map((_, index) => index);
 let visible = queue;
