@@ -80,3 +80,26 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.04em;margin:0}
 #list .track{border-bottom:0}
 .track-download{display:grid;place-items:center;align-self:center;justify-self:center;width:44px;height:44px;border-radius:6px;color:var(--accent);font-size:1.3rem}
 .track-download:hover{background:var(--panel)}
+
+/* Navigation between the two AUSTRAL sites. */
+.top .austral-sections {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .2rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  white-space: nowrap;
+}
+.top .austral-sections a, .austral-sections [aria-current] {
+  padding: .3rem .55rem;
+  border-radius: .28rem;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.top .austral-sections a { color: #80eaf2; }
+.austral-sections [aria-current] { color: #081417; background: #80eaf2; }
+@media (max-width: 480px) {
+  .top .shell { height: auto; min-height: 60px; gap: .4rem .7rem; padding-block: .5rem; flex-wrap: wrap; }
+  .top .track-jump { font-size: .78rem; }
+}
