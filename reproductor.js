@@ -165,7 +165,7 @@ function showSeason(nextSeason) {
   byId('season-two').setAttribute('aria-pressed', String(!isFirst));
   byId('season-subtitle').textContent = 'Soundtrack · Temporada ' + season;
   const art = byId('season-art');
-  art.src = isFirst ? 'portada-temporada-1.jpg?v=2' : 'portada-temporada-2.webp';
+  art.src = isFirst ? 'portada-temporada-1.jpg?v=2' : 'portada-temporada-2.webp?v=2';
   art.alt = isFirst
     ? 'CUE, ECO, PADS y SCRATCH en guardia, con PLAY, Ilse y CROSS FADER al fondo.'
     : 'CUE y el elenco de AUSTRAL frente a la torre de OMNIA, iluminada en rojo.';
