@@ -164,6 +164,11 @@ function showSeason(nextSeason) {
   byId('season-one').setAttribute('aria-pressed', String(isFirst));
   byId('season-two').setAttribute('aria-pressed', String(!isFirst));
   byId('season-subtitle').textContent = 'Soundtrack · Temporada ' + season;
+  const art = byId('season-art');
+  art.src = isFirst ? 'portada-temporada-1.jpg?v=2' : 'portada-temporada-2.jpg';
+  art.alt = isFirst
+    ? 'CUE, ECO, PADS y SCRATCH en guardia, con PLAY, Ilse y CROSS FADER al fondo.'
+    : 'Tres figuras en un bosque iluminado, frente al lago y las islas flotantes de AUSTRAL.';
   byId('tracks-panel').hidden = !hasTracks;
   byId('upcoming-panel').hidden = hasTracks;
   byId('start').hidden = !hasTracks;
